@@ -1,0 +1,12 @@
+
+# --- vibe-code-haven ---
+# Unraid's Console opens bash as root: go straight to the live Claude session as 'claude'.
+# Ctrl-b d leaves it running. For a root shell instead:
+#   docker exec -it -e VIBE_NO_ATTACH=1 vibe-code-haven bash
+if [ -t 0 ] && [ -z "${VIBE_NO_ATTACH:-}" ] && [ -z "${TMUX:-}" ]; then
+  if sudo -u claude tmux has-session -t claude 2>/dev/null; then
+    exec sudo -u claude -H tmux attach -t claude
+  else
+    echo "Claude isn't running yet (it starts within a minute). Type: sudo -u claude -H tmux attach -t claude"
+  fi
+fi

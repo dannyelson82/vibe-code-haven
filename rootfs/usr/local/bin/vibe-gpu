@@ -1,0 +1,19 @@
+#!/bin/bash
+# Usage: vibe-gpu [--wait SECONDS] <command> [args...]
+# Runs a GPU job while holding the shared GPU lock (dev-share/gpu_lock), so two jobs don't run the
+# 3060 out of VRAM at once. Waits for the lock (default up to 1 hour), records who holds it for the
+# status file, and releases it when the command ends, even if it fails or is interrupted.
+set -u
+LOCK="${DEV_SHARE:-/dev-share}/gpu_lock"
+WAIT=3600
+if [ "${1:-}" = "--wait" ]; then WAIT="$2"; shift 2; fi
+[ $# -gt 0 ] || { echo "usage: vibe-gpu [--wait SECONDS] <command> [args...]" >&2; exit 2; }
+
+exec 9>>"$LOCK" || { echo "vibe-gpu: can't open $LOCK" >&2; exit 1; }
+if ! flock -w "$WAIT" 9; then
+  echo "vibe-gpu: the GPU is still busy after ${WAIT}s: $(cat "$LOCK.holder" 2>/dev/null)" >&2
+  exit 75
+fi
+printf '%s on %s since %s: %s\n' "${USER:-claude}" "${VIBE_MACHINE:-$(hostname)}" "$(date -Is)" "$*" > "$LOCK.holder"
+trap ': > "$LOCK.holder"' EXIT
+"$@"

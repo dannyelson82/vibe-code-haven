@@ -1,0 +1,6 @@
+
+# --- vibe-code-haven ---
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+export DEV_SHARE=/dev-share VIBE_MACHINE=vibe-code-haven
+alias fd=fdfind
+# Opening a terminal over SSH or ttyd: tmux attach -t claude shows the live Claude session.
