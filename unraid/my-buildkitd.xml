@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>buildkitd</Name>
+  <Repository>moby/buildkit:rootless</Repository>
+  <Registry>https://hub.docker.com/r/moby/buildkit</Registry>
+  <Network>vibe-net</Network>
+  <Privileged>false</Privileged>
+  <Overview>Rootless BuildKit: the Docker build engine for vibe-code-haven (docker buildx remote builder at tcp://buildkitd:1234). No ports, no access to anything else on the server.</Overview>
+  <Category>Tools:</Category>
+  <ExtraParams>--security-opt seccomp=unconfined --security-opt apparmor=unconfined --device /dev/fuse</ExtraParams>
+  <PostArgs>--addr tcp://0.0.0.0:1234 --oci-worker-no-process-sandbox</PostArgs>
+  <Config Name="Build cache" Target="/home/user/.local/share/buildkit" Default="/mnt/user/appdata/buildkitd" Mode="rw" Description="BuildKit's build cache" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/buildkitd</Config>
+</Container>

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>vibe-code-haven</Name>
+  <Repository>ghcr.io/dannyelson82/vibe-code-haven:latest</Repository>
+  <Registry>https://github.com/dannyelson82/vibe-code-haven/pkgs/container/vibe-code-haven</Registry>
+  <Network>vibe-net</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/dannyelson82/vibe-code-haven</Support>
+  <Project>https://github.com/dannyelson82/vibe-code-haven</Project>
+  <Overview>Always-on Claude Code worker (Linux x86, Nvidia GPU). Reached over Tailscale only: no port mappings. The Console opens the live Claude session; the WebUI is the same session in a browser (user claude + TTYD_PASSWORD).</Overview>
+  <Category>Tools: Productivity:</Category>
+  <WebUI>http://[IP]:7681</WebUI>
+  <ExtraParams>--runtime=nvidia --hostname=vibe-code-haven --memory=32g --cpus=5</ExtraParams>
+  <TailscaleEnabled>true</TailscaleEnabled>
+  <TailscaleHostname>vibe-code-haven</TailscaleHostname>
+  <TailscaleIsExitNode>false</TailscaleIsExitNode>
+  <TailscaleSSH>false</TailscaleSSH>
+  <TailscaleServe>false</TailscaleServe>
+  <TailscaleWebUI>http://[hostname][magicdns]:7681</TailscaleWebUI>
+  <TailscaleStateDir>/home/claude/.tailscale_state</TailscaleStateDir>
+  <Config Name="Code" Target="/vibe-code" Default="/mnt/user/vibe-code/" Mode="rw" Description="Project repos (vibe-code share)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/vibe-code/</Config>
+  <Config Name="Dev share" Target="/dev-share" Default="/mnt/user/dev-share/" Mode="rw" Description="Handoffs, status files, build outputs (dev-share share)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/dev-share/</Config>
+  <Config Name="AI models" Target="/ai-models" Default="/mnt/user/ai-models/" Mode="rw" Description="Ollama / ComfyUI models (ai-models share)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/ai-models/</Config>
+  <Config Name="Home" Target="/home/claude" Default="/mnt/user/appdata/vibe-code-haven/home/" Mode="rw" Description="Claude's sign-in, SSH keys, tools and settings (survives rebuilds)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/vibe-code-haven/home/</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User id for files on the shares" Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group id for files on the shares" Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="TZ" Target="TZ" Default="Etc/UTC" Mode="" Description="Time zone, e.g. America/New_York" Type="Variable" Display="always" Required="false" Mask="false">Etc/UTC</Config>
+  <Config Name="NVIDIA_VISIBLE_DEVICES" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="all, or the GPU UUID from Plugins > Nvidia Driver" Type="Variable" Display="always" Required="true" Mask="false">all</Config>
+  <Config Name="NVIDIA_DRIVER_CAPABILITIES" Target="NVIDIA_DRIVER_CAPABILITIES" Default="all" Mode="" Description="" Type="Variable" Display="advanced" Required="true" Mask="false">all</Config>
+  <Config Name="TTYD_PASSWORD" Target="TTYD_PASSWORD" Default="" Mode="" Description="Password for the web terminal (user: claude). Empty = web terminal off." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="VIBE_SESSION_NAME" Target="VIBE_SESSION_NAME" Default="Vibe Code Haven (Tower)" Mode="" Description="Name of the Remote Control session in the Claude app" Type="Variable" Display="always" Required="false" Mask="false">Vibe Code Haven (Tower)</Config>
+  <Config Name="VIBE_OLLAMA" Target="VIBE_OLLAMA" Default="1" Mode="" Description="1 runs Ollama on :11434, 0 turns it off" Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+</Container>
