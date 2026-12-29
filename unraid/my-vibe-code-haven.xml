@@ -9,6 +9,7 @@
   <Support>https://github.com/dannyelson82/vibe-code-haven</Support>
   <Project>https://github.com/dannyelson82/vibe-code-haven</Project>
   <Overview>Always-on Claude Code worker (Linux x86, Nvidia GPU). Reached over Tailscale only: no port mappings. The Console opens the live Claude session; the WebUI is the same session in a browser (user claude + TTYD_PASSWORD).</Overview>
+  <Icon>https://raw.githubusercontent.com/dannyelson82/vibe-code-haven/main/assets/icon.png</Icon>
   <Category>Tools: Productivity:</Category>
   <WebUI>http://[IP]:7681</WebUI>
   <ExtraParams>--runtime=nvidia --hostname=vibe-code-haven --memory=32g --cpus=5</ExtraParams>
